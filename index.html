@@ -1,0 +1,491 @@
+﻿<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <link rel="stylesheet" href="src/css/style.css">
+  <link rel="stylesheet" href="src/output.css">
+
+</head>
+<body class="relative min-h-screen bg-gray-900 smooth-scroll">
+  <!-- Background anim� -->
+  <div class="finisher-header absolute inset-0 w-full h-full z-0"></div>
+  
+  <!-- En-t�te fixe -->
+  <header class="site-header fixed top-0 left-0 right-0 z-50 py-6 px-6 md:px-12 bg-gray-900 bg-opacity-80 backdrop-blur-sm">
+    <div class="flex justify-between items-center">
+      <!-- Logo � gauche -->
+      <div class="flex items-center gap-3 md:text-2xl font-extrabold tracking-wide">
+        <img src="public/img.png" alt="Portfolio logo" class="w-12 h-10 object-contain" loading="lazy">
+        <span class="text-cyan-400">Portfolio</span>
+      </div>
+      
+      <!-- Navigation � droite -->
+      <nav class="hidden md:block">
+        <ul id="main-nav" class="flex space-x-4 lg:space-x-6 nav-list gap-x-4">
+          <li><a class="nav-link text-gray-300 hover:text-cyan-400 hover:underline" href="#accueil" data-section="accueil">Accueil</a></li>
+          <li><a class="nav-link text-gray-300 hover:text-cyan-400 hover:underline" href="#apropos" data-section="apropos">A propos</a></li>
+          <li><a class="nav-link text-gray-300 hover:text-cyan-400 hover:underline" href="#competences" data-section="competences">Competences</a></li>
+          <li><a class="nav-link text-gray-300 hover:text-cyan-400 hover:underline" href="#services" data-section="services">Services</a></li>
+          <li><a class="nav-link text-gray-300 hover:text-cyan-400 hover:underline" href="#projet" data-section="projet">Projet</a></li>
+          <li><a class="nav-link text-gray-300 hover:text-cyan-400 hover:underline" href="#contact" data-section="contact">Contact</a></li>
+        </ul>
+      </nav>
+      
+      <!-- Menu mobile (optionnel) -->
+      <button id="mobile-menu-btn" class="md:hidden text-white" aria-expanded="false" aria-label="Menu">
+        <svg class="w-6 h-6 icon-menu" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+        <svg class="w-6 h-6 icon-close hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <!-- Menu mobile d�roulant -->
+    <nav id="mobile-menu" class="md:hidden hidden mt-4 bg-gray-900/95 border border-gray-800 rounded-2xl shadow-2xl">
+      <ul class="flex flex-col divide-y divide-gray-800 text-center">
+        <li><a class="nav-link block px-6 py-3 text-gray-200 hover:text-cyan-400" href="#accueil" data-section="accueil">Accueil</a></li>
+        <li><a class="nav-link block px-6 py-3 text-gray-200 hover:text-cyan-400" href="#apropos" data-section="apropos">A propos</a></li>
+        <li><a class="nav-link block px-6 py-3 text-gray-200 hover:text-cyan-400" href="#competences" data-section="competences">Competences</a></li>
+        <li><a class="nav-link block px-6 py-3 text-gray-200 hover:text-cyan-400" href="#services" data-section="services">Services</a></li>
+        <li><a class="nav-link block px-6 py-3 text-gray-200 hover:text-cyan-400" href="#projet" data-section="projet">Projet</a></li>
+        <li><a class="nav-link block px-6 py-3 text-gray-200 hover:text-cyan-400" href="#contact" data-section="contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Sections de la page (exemples) -->
+  <main class="relative z-10">
+    <!-- Section Accueil -->
+    <section id="accueil" class="min-h-screen flex flex-col md:flex-row items-center justify-center px-6 md:px-12 py-32">
+      <div class="w-full md:w-1/2 flex flex-col items-start">
+        <h5 class="text-gray-300 text-lg md:text-xl mb-4 animate-pulse">Salut 👋🏽</h5>
+        <div class="text-white font-bold mb-6 flex items-center gap-2 flex-wrap">
+          <span class="text-2xl">Je suis</span> <span class="typing text-cyan-400 text-2xl"></span>
+        </div>
+        <p class="text-gray-300 text-lg md:text-xl max-w-2xl mb-8">
+          Je transforme vos besoins en applications web performantes,
+          en combinant la puissance du backend (PHP/Laravel, SQL) avec des interfaces
+          dynamiques et ergonomiques (React, TypeScript, Tailwind CSS).
+        </p>
+        <a
+          href="public/AKA%20Franklin.pdf"
+          download="AKA Franklin.pdf"
+          class="px-8 md:px-10 py-3 rounded-full text-white font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 shadow-lg shadow-cyan-500/30 hover:shadow-cyan-400/40 transition transform hover:-translate-y-0.5 mb-4 cursor-pointer inline-flex items-center justify-center"
+        >
+          Telecharger CV
+        </a>
+
+        <!-- Reseaux sociaux -->
+        <div class="mt-4">
+          <p class="text-gray-300 mb-4">Suivez-moi sur les reseaux sociaux :</p>
+        <div class="flex space-x-4 social-links gap-x-8">
+            <a href="https://facebook.com/Frankliinakàa" class="text-gray-300 hover:text-cyan-400 transition duration-300 transform hover:scale-110">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"/>
+              </svg>
+            </a>
+            <a href="https://api.whatsapp.com/send/?phone=2250102981803&text&type=phone_number&app_absent=0&wame_ctl=1" class="text-gray-300 hover:text-cyan-400 transition duration-300 transform hover:scale-110">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+              </svg>
+            </a>
+            <a href="https://www.instagram.com/frakaa298" class="text-gray-300 hover:text-cyan-400 transition duration-300 transform hover:scale-110">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.35-.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/>
+              </svg>
+            </a>
+            <a href="https://www.tiktok.com/@franklin_.a8" class="text-gray-300 hover:text-cyan-400 transition duration-300 transform hover:scale-110">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16">
+                  <path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="w-full md:w-1/2 relative flex justify-center">
+        <div id="lanyard-root" class="lanyard-mount"></div>
+      </div>
+    </section>
+
+    <!-- Sections supplementaires (exemples) -->
+    <section id="apropos" class="relative min-h-screen px-6 md:px-12 overflow-hidden">
+      <div class="absolute -left-20 top-10 w-56 h-56 bg-cyan-500/20 blur-3xl rounded-full"></div>
+      <div class="absolute right-0 bottom-0 w-72 h-72 bg-blue-600/10 blur-[110px] rounded-full"></div>
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-start relative z-10">
+        <div class="space-y-5">
+          <h2 class="section-title">A propos de moi</h2>
+          <p class="text-gray-300 text-lg leading-relaxed">
+            Je suis un developpeur full-stack qui concoit des experiences web performantes de bout en bout.
+            Du design d'interfaces reactives (React, TypeScript, Tailwind, Bootstrap) a la solidite du back-end
+            (PHP, Laravel, SQL), chaque projet est pense pour etre robuste, elegant et maintenable.
+          </p>
+          <p class="text-gray-400 leading-relaxed">
+            Je privilegie une collaboration transparente, des livrables mesurables et un souci du detail qui fait
+            la difference. Mon objectif: creer des produits qui combinent esthetique, performance et impact business.
+          </p>
+          <div class="flex flex-wrap gap-4 pt-4">
+            <a href="#contact" class="px-6 py-3 rounded-full text-white font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 shadow-lg shadow-cyan-500/30 hover:shadow-cyan-400/40 transition transform hover:-translate-y-0.5">
+              Me contacter
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
+          <div class="about-card">
+            <div class="about-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                <path d="M5.5 4A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 18.5 4h-13Zm1.75 3.5a.75.75 0 0 1 .75-.75h1.75a.75.75 0 0 1 0 1.5H8.75v7h1.25a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75v-9Zm5 0a.75.75 0 0 1 .75-.75h2a1.75 1.75 0 0 1 0 3.5H13v1.75h2.25a.75.75 0 0 1 0 1.5H13V16a.75.75 0 0 1-1.5 0v-8.5Zm1.5 1.75a.75.75 0 0 0 0-1.5H13v1.5h.75Z"/>
+              </svg>
+            </div>
+            <h3 class="font-semibold text-white">Developpement web</h3>
+            <p>Interfaces responsives et modernes grace a React, TypeScript, Tailwind et Bootstrap.</p>
+          </div>
+
+          <div class="about-card">
+            <div class="about-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                <path d="M11.47 3.72a.75.75 0 0 1 1.06 0l3.25 3.25a.75.75 0 1 1-1.06 1.06L12.75 6.56v4.19l1.72 1.72a.75.75 0 1 1-1.06 1.06l-.66-.66v1.84l1.72 1.72a.75.75 0 1 1-1.06 1.06l-.66-.66v1.68a.75.75 0 0 1-1.5 0v-1.68l-.66.66a.75.75 0 1 1-1.06-1.06l1.72-1.72v-1.84l-.66.66a.75.75 0 1 1-1.06-1.06l1.72-1.72V6.56l-1.97 1.97a.75.75 0 1 1-1.06-1.06l3.25-3.25Z"/>
+              </svg>
+            </div>
+            <h3 class="font-semibold text-white">Back-end & API</h3>
+            <p>Architectures robustes avec PHP, Laravel et SQL pour des APIs fiables et securises.</p>
+          </div>
+
+          <div class="about-card">
+            <div class="about-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                <path d="M12 3.75a.75.75 0 0 1 .75.75v1.01a5.75 5.75 0 0 1 4.74 4.74h1.01a.75.75 0 0 1 0 1.5h-1.01a5.75 5.75 0 0 1-4.74 4.74v1.01a.75.75 0 0 1-1.5 0v-1.01a5.75 5.75 0 0 1-4.74-4.74H5a.75.75 0 0 1 0-1.5h1.01a5.75 5.75 0 0 1 4.74-4.74V4.5a.75.75 0 0 1 .75-.75Zm0 3.25A4.25 4.25 0 1 0 16.25 11 4.25 4.25 0 0 0 12 7Z"/>
+              </svg>
+            </div>
+            <h3 class="font-semibold text-white">UX / UI & performance</h3>
+            <p>Parcours utilisateurs fluides, animations legeres et optimisation continue pour des temps de r?ponse rapides.</p>
+          </div>
+
+          <div class="about-card">
+            <div class="about-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                <path d="M7.5 4.5A2.5 2.5 0 0 1 10 2h4a2.5 2.5 0 0 1 0 5h-.25V9h.75a.75.75 0 0 1 .75.75V12h.75A2.75 2.75 0 0 1 19 14.75v3.5A2.75 2.75 0 0 1 16.25 21h-8.5A2.75 2.75 0 0 1 5 18.25v-3.5A2.75 2.75 0 0 1 7.75 12h.75V9.75A.75.75 0 0 1 9.25 9h.75V7H9.5A2.5 2.5 0 0 1 7 4.5Zm5.25 0a1 1 0 0 0-1-1H10a1 1 0 1 0 0 2h1.75a1 1 0 0 0 1-1Z"/>
+              </svg>
+            </div>
+            <h3 class="font-semibold text-white">3D & storytelling</h3>
+            <p>Creations visuelles et assets 3D avec Blender pour donner une identite unique aux produits digitaux.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="competences" class="flex flex-col items-center px-6 md:px-12 py-14 md:py-16 bg-transparent relative overflow-hidden">
+      <div class="w-full max-w-6xl flex flex-col gap-8">
+        <div class="grid xl:grid-cols-[1.15fr_0.85fr] lg:grid-cols-2 gap-8 items-start">
+          <div class="space-y-6">
+            <div class="flex items-center gap-3">
+              <span class="text-xs uppercase tracking-[0.32em] text-cyan-300 font-semibold">stack complete</span>
+              <span class="skills-chip">Front + Back + UX</span>
+            </div>
+            <div class="skills-stats grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="skills-stat">
+                <span class="skills-stat__value">Front-end</span>
+                <span class="skills-stat__label">React, TypeScript, GSAP, Tailwind</span>
+              </div>
+              <div class="skills-stat">
+                <span class="skills-stat__value">Back-end</span>
+                <span class="skills-stat__label">Laravel, PHP, SQL, auth, cache</span>
+              </div>
+              <div class="skills-stat">
+                <span class="skills-stat__value">Delivery</span>
+                <span class="skills-stat__label">Tests, CI/CD, perf & accessibilite</span>
+              </div>
+            </div>
+
+            <div class="logos-block">
+              <div class="logos-heading">
+                <span class="logos-line"></span>
+                <span class="logos-tag">confiance par</span>
+                <span class="logos-tag">allies de l'industrie</span>
+                <span class="logos-line"></span>
+              </div>
+              <div class="logos-marquee" aria-label="Technologies utilisees">
+                <div class="logos-track">
+                <button class="logo-chip" data-name="React" aria-label="React">
+                  <img src="public/react.svg" alt="React" loading="lazy">
+                </button>
+                <button class="logo-chip" data-name="TypeScript" aria-label="TypeScript">
+                  <img src="public/typescript.svg" alt="TypeScript" loading="lazy">
+                </button>
+                <button class="logo-chip" data-name="JavaScript" aria-label="JavaScript">
+                  <img src="public/javascript.svg" alt="JavaScript" loading="lazy">
+                </button>
+                <button class="logo-chip" data-name="CSS" aria-label="CSS">
+                  <img src="public/css.svg" alt="CSS" loading="lazy">
+                </button>
+                <button class="logo-chip" data-name="HTML" aria-label="HTML">
+                  <img src="public/html.svg" alt="HTML" loading="lazy">
+                </button>
+                <button class="logo-chip" data-name="Tailwind CSS" aria-label="Tailwind CSS">
+                  <img src="public/tailwind.svg" alt="Tailwind CSS" loading="lazy">
+                </button>
+                <button class="logo-chip" data-name="Laravel" aria-label="Laravel">
+                  <img src="public/laravel.svg" alt="Laravel" loading="lazy">
+                </button>
+                <button class="logo-chip" data-name="PHP" aria-label="PHP">
+                  <img src="public/php.svg" alt="PHP" loading="lazy">
+                </button>
+                <button class="logo-chip" data-name="SQL" aria-label="SQL">
+                  <img src="public/sql.svg" alt="SQL" loading="lazy">
+                </button>
+                <button class="logo-chip" data-name="Bootstrap" aria-label="Bootstrap">
+                  <img src="public/bootstrap.svg" alt="Bootstrap" loading="lazy">
+                </button>
+                <button class="logo-chip" data-name="Git" aria-label="Git">
+                  <img src="public/git.svg" alt="Git" loading="lazy">
+                </button>
+                <button class="logo-chip" data-name="GitHub" aria-label="GitHub">
+                  <img src="public/github.svg" alt="GitHub" loading="lazy">
+                </button>
+                <button class="logo-chip" data-name="Blender" aria-label="Blender">
+                  <img src="public/blender.svg" alt="Blender" loading="lazy">
+                </button>
+                <!-- Duplicate set for seamless marquee -->
+                <button class="logo-chip" data-name="React" aria-label="React">
+                  <img src="public/react.svg" alt="React" loading="lazy">
+                </button>
+                <button class="logo-chip" data-name="TypeScript" aria-label="TypeScript">
+                  <img src="public/typescript.svg" alt="TypeScript" loading="lazy">
+                </button>
+                <button class="logo-chip" data-name="JavaScript" aria-label="JavaScript">
+                  <img src="public/javascript.svg" alt="JavaScript" loading="lazy">
+                </button>
+                <button class="logo-chip" data-name="CSS" aria-label="CSS">
+                  <img src="public/css.svg" alt="CSS" loading="lazy">
+                </button>
+                <button class="logo-chip" data-name="HTML" aria-label="HTML">
+                  <img src="public/html.svg" alt="HTML" loading="lazy">
+                </button>
+                <button class="logo-chip" data-name="Tailwind CSS" aria-label="Tailwind CSS">
+                  <img src="public/tailwind.svg" alt="Tailwind CSS" loading="lazy">
+                </button>
+                <button class="logo-chip" data-name="Laravel" aria-label="Laravel">
+                  <img src="public/laravel.svg" alt="Laravel" loading="lazy">
+                </button>
+                <button class="logo-chip" data-name="PHP" aria-label="PHP">
+                  <img src="public/php.svg" alt="PHP" loading="lazy">
+                </button>
+                <button class="logo-chip" data-name="SQL" aria-label="SQL">
+                  <img src="public/sql.svg" alt="SQL" loading="lazy">
+                </button>
+                <button class="logo-chip" data-name="Bootstrap" aria-label="Bootstrap">
+                  <img src="public/bootstrap.svg" alt="Bootstrap" loading="lazy">
+                </button>
+                <button class="logo-chip" data-name="Git" aria-label="Git">
+                  <img src="public/git.svg" alt="Git" loading="lazy">
+                </button>
+                <button class="logo-chip" data-name="GitHub" aria-label="GitHub">
+                  <img src="public/github.svg" alt="GitHub" loading="lazy">
+                </button>
+                <button class="logo-chip" data-name="Blender" aria-label="Blender">
+                  <img src="public/blender.svg" alt="Blender" loading="lazy">
+                </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-5">
+            <div class="flex flex-wrap gap-2">
+              <span class="skills-chip">Front dynamique</span>
+              <span class="skills-chip">Laravel securise</span>
+              <span class="skills-chip">Motion design</span>
+            </div>
+            <div class="card-swap-wrapper w-full flex flex-col items-start">
+              <div
+                class="card-swap"
+                data-card-swap
+                data-card-distance="55"
+                data-card-vertical="65"
+                data-card-delay="6200"
+                data-card-skew="4.5"
+              >
+                <div class="card-swap__card">
+                  <p class="card-swap__eyebrow">Front-end</p>
+                  <h3 class="card-swap__title">Interfaces modernes</h3>
+                  <p class="card-swap__body">React, TypeScript, Tailwind, animations GSAP pour des experiences fluides.</p>
+                </div>
+                <div class="card-swap__card">
+                  <p class="card-swap__eyebrow">Back-end</p>
+                  <h3 class="card-swap__title">API robustes</h3>
+                  <p class="card-swap__body">Laravel, PHP, SQL : securite, performance et maintenabilite en priorite.</p>
+                </div>
+                <div class="card-swap__card">
+                  <p class="card-swap__eyebrow">UX / UI</p>
+                  <h3 class="card-swap__title">Experience claire</h3>
+                  <p class="card-swap__body">Parcours utilisateurs lisibles, micro-interactions et respect des guidelines.</p>
+                </div>
+                <div class="card-swap__card">
+                  <p class="card-swap__eyebrow">Livraison</p>
+                  <h3 class="card-swap__title">Cycle rapide</h3>
+                  <p class="card-swap__body">CI/CD, revues de code et alerting pour garder les releases stables.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <section id="services" class="min-h-screen flex items-center justify-center px-6 md:px-12 py-4">
+      <div class="w-full max-w-6xl flex flex-col items-center gap-6">
+        <div class="text-center space-y-3">
+          <h2 class="section-title">Mes Services</h2>
+          <p class="text-gray-300 text-lg max-w-3xl mx-auto">
+            Experiences web sur mesure : produits animes, APIs robustes, automatisation et integration outillee.
+          </p>
+        </div>
+        <div id="services-react-root" class="w-full flex justify-center"></div>
+      </div>
+    </section>
+
+    <section id="projet" class="min-h-screen flex items-center justify-center px-6 md:px-12 py-20 bg-gray-800 bg-opacity-50">
+      <div class="w-full max-w-6xl flex flex-col items-center gap-6">
+        <div class="text-center space-y-3">
+          <h2 class="section-title">Mes Projets</h2>
+          <p class="text-gray-300 text-lg max-w-3xl mx-auto">
+            Selection de realisations recentes : produits web, integrations et experiences animees.
+          </p>
+        </div>
+        <div id="projects-react-root" class="w-full flex justify-center"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="min-h-screen flex items-center justify-center px-6 md:px-12 py-4">
+      <div class="w-full max-w-4xl bg-gray-900/60 border border-gray-800 rounded-3xl shadow-2xl p-4 md:p-10 backdrop-blur">
+        <div class="text-center mb-10 space-y-2">
+          <h2 class="section-title mb-1">Contact Moi</h2>
+          <p class="text-gray-300 text-lg max-w-2xl mx-auto">Decrivez votre besoin et je vous repondrai rapidement.</p>
+        </div>
+
+        <form
+          id="contact-form"
+          class="space-y-6"
+          action="https://formspree.io/f/xregzaad"
+          method="POST"
+          novalidate
+        >
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+            <div class="space-y-2">
+              <label class="block text-sm text-gray-400" for="contact-name">Nom</label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder="Votre nom"
+                class="w-full rounded-xl bg-gray-800/80 text-gray-200 placeholder-gray-500 px-4 py-3 border border-gray-700 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/50"
+              />
+            </div>
+            <div class="space-y-2">
+              <label class="block text-sm text-gray-400" for="contact-email">Email</label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="email@example.com"
+                class="w-full rounded-xl bg-gray-800/80 text-gray-200 placeholder-gray-500 px-4 py-3 border border-gray-700 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/50"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+            <div class="space-y-2">
+              <label class="block text-sm text-gray-400" for="contact-phone">Telephone</label>
+              <input
+                id="contact-phone"
+                name="phone"
+                type="text"
+                autocomplete="tel"
+                placeholder="(optionnel)"
+                class="w-full rounded-xl bg-gray-800/80 text-gray-200 placeholder-gray-500 px-4 py-3 border border-gray-700 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/50"
+              />
+            </div>
+            <div class="space-y-2">
+              <label class="block text-sm text-gray-400" for="contact-subject">Sujet</label>
+              <input
+                id="contact-subject"
+                name="subject"
+                type="text"
+                autocomplete="on"
+                placeholder="Sujet du message"
+                class="w-full rounded-xl bg-gray-800/80 text-gray-200 placeholder-gray-500 px-4 py-3 border border-gray-700 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/50"
+              />
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label class="block text-sm text-gray-400" for="contact-message">Message</label>
+            <textarea
+              id="contact-message"
+              name="message"
+              required
+              placeholder="Votre message..."
+              class="w-full rounded-2xl bg-gray-800/80 text-gray-200 placeholder-gray-500 px-4 py-3 border border-gray-700 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 min-h-[160px] resize-none"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-col items-center gap-3 pt-2">
+            <button
+              type="submit"
+              data-contact-submit
+              class="px-8 md:px-10 py-3 rounded-full text-white font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 shadow-lg shadow-cyan-500/30 hover:shadow-cyan-400/40 transition transform hover:-translate-y-0.5"
+            >
+              Envoyer le message
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="finisher-header absolute inset-0 w-full h-full"></div>
+
+  <footer class="bg-gray-900 border-t border-gray-800 mt-12">
+    <div class="max-w-6xl mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-sm text-gray-300">
+      <div class="flex flex-wrap items-center gap-2">
+        <span>&copy; 2025 Franklin Inc.</span>
+      </div>
+      <a
+        href="#accueil"
+        class="text-cyan-400 hover:text-cyan-300 hover:underline"
+      >
+        Retour en haut
+      </a>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel" data-presets="env,react" src="src/javascript/services-bento.js"></script>
+  <script type="text/babel" data-presets="env,react" src="src/javascript/projects.js"></script>
+
+  <script src="src/javascript/nav.js"></script>
+  <script src="src/javascript/finisher-header.es5.min.js"></script>
+  <script src="src/javascript/background.js"></script>
+  <script src="src/javascript/animation.js"></script>
+  <script src="src/javascript/scroll-reveal.js"></script>
+  <script src="src/javascript/card-swap.js"></script>
+  <script src="src/javascript/skills-stack.js"></script>
+  <script src="src/javascript/contact.js"></script>
+  <script type="module" src="src/javascript/lanyard.js"></script>
+</body>
+</html>
+
